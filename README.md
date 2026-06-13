@@ -4,30 +4,30 @@ A real-time stock broker client dashboard built with **Node.js**, **WebSockets**
 
 ---
 
-## 📸 Screenshots
+##  Screenshots
 
 ### Login Screen
-![Login Screen with glassmorphism design and animated background]
+![Login Screen](screenshots/login-screen.png)
 
 ### Dashboard
-![Dashboard with live stock cards, sparkline charts, and ticker bar]
+![Dashboard](screenshots/dashboard.png)
 
 ---
 
-## ✨ Features
+##  Features
 
-- 🔐 **Email-based login** — No password required, just enter your email to get started
-- 📈 **5 supported stocks** — GOOG, TSLA, AMZN, META, NVDA
-- ⚡ **Real-time price updates** — Prices update every second using WebSockets (no page refresh!)
-- 📊 **Sparkline charts** — Each stock card shows a 60-point live price history graph
-- 🟢🔴 **Flash animations** — Cards glow green on price rise, red on price fall
-- 📡 **Live ticker bar** — A scrolling bar at the top shows all your subscribed stock prices
-- 👥 **Multi-user support** — Two users can open the dashboard at the same time with different stock subscriptions, and both update independently and asynchronously
-- 🌙 **Dark mode UI** — Premium glassmorphism design with gradient accents
+- **Email-based login** — No password required, just enter your email to get started
+- **5 supported stocks** — GOOG, TSLA, AMZN, META, NVDA
+- **Real-time price updates** — Prices update every second using WebSockets (no page refresh!)
+- **Sparkline charts** — Each stock card shows a 60-point live price history graph
+- **Flash animations** — Cards glow green on price rise, red on price fall
+- **Live ticker bar** — A scrolling bar at the top shows all your subscribed stock prices
+- **Multi-user support** — Two users can open the dashboard at the same time with different stock subscriptions, and both update independently and asynchronously
+- **Dark mode UI** — Premium glassmorphism design with gradient accents
 
 ---
 
-## 🏗️ How It Works
+##  How It Works
 
 ```
 Browser (User A)  ─────┐
@@ -43,7 +43,7 @@ Browser (User B)  ─────┘
 
 ---
 
-## 🗂️ Project Structure
+##  Project Structure
 
 ```
 stock-broker-dashboard/
@@ -68,7 +68,7 @@ stock-broker-dashboard/
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -82,7 +82,7 @@ stock-broker-dashboard/
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
@@ -155,7 +155,7 @@ Both dashboards will now update every second, independently and asynchronously, 
 
 ---
 
-## 🔌 WebSocket Message Protocol
+## WebSocket Message Protocol
 
 The browser and server communicate by sending JSON messages over a WebSocket connection.
 
@@ -179,7 +179,7 @@ The browser and server communicate by sending JSON messages over a WebSocket con
 
 ---
 
-## 🎨 UI Design Highlights
+##  UI Design Highlights
 
 - **Glassmorphism cards** with `backdrop-filter: blur()` for a frosted-glass look
 - **Gradient accent colors** — Indigo → Cyan for branding elements
@@ -192,7 +192,7 @@ The browser and server communicate by sending JSON messages over a WebSocket con
 
 ---
 
-## 📦 Dependencies
+##  Dependencies
 
 ```json
 {
@@ -205,7 +205,7 @@ Only **2 dependencies** — the rest is pure Node.js and browser APIs.
 
 ---
 
-## 🔮 Possible Future Improvements
+##  Possible Future Improvements
 
 - [ ] Add a real stock price API (e.g. Alpha Vantage, Polygon.io)
 - [ ] Persist user subscriptions in a database (e.g. SQLite, MongoDB)
@@ -216,16 +216,13 @@ Only **2 dependencies** — the rest is pure Node.js and browser APIs.
 
 ---
 
-## 📄 License
+##  License
 
 MIT License — feel free to use, modify, and distribute this project.
 
 ---
 
-## 🙋 Author
+##  Author
 
 Built as a demonstration of real-time WebSocket communication with a clean, premium UI.
 
----
-
-> **⭐ If you found this useful, give it a star on GitHub!**
