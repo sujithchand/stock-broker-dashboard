@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Real-time Stock Broker Client Dashboard with live WebSocket price updates for GOOG, TSLA, AMZN, META, NVDA">
+  <title>StockPulse — Real-Time Broker Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ═══════════════════ LOGIN SCREEN ═══════════════════ -->
+  <div id="login-screen" class="screen active">
+    <div class="login-bg">
+      <div class="login-grid"></div>
+      <div class="login-glow login-glow-1"></div>
+      <div class="login-glow login-glow-2"></div>
+      <div class="login-glow login-glow-3"></div>
+    </div>
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-logo">
+          <div class="logo-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <path d="M4 30L12 18L20 24L28 10L36 16" stroke="url(#grad1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 30L12 18L20 24L28 10L36 16" stroke="url(#grad1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" filter="blur(4px)"/>
+              <defs>
+                <linearGradient id="grad1" x1="4" y1="30" x2="36" y2="10">
+                  <stop offset="0%" stop-color="#6366f1"/>
+                  <stop offset="100%" stop-color="#06b6d4"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1 class="logo-text">Stock<span>Pulse</span></h1>
+        </div>
+        <p class="login-subtitle">Real-time market intelligence at your fingertips</p>
+
+        <form id="login-form" autocomplete="off">
+          <div class="input-group">
+            <label for="email-input">Email Address</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M22 4L12 13L2 4"/>
+              </svg>
+              <input type="email" id="email-input" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <button type="submit" id="login-btn" class="btn-primary">
+            <span>Access Dashboard</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="login-hint">
+          <p>Try opening in two browser tabs with different emails to see asynchronous updates</p>
+        </div>
+      </div>
+
+      <div class="login-tickers">
+        <div class="ticker-scroll">
+          <span class="ticker-item">GOOG <em>$178.25</em></span>
+          <span class="ticker-item">TSLA <em>$248.50</em></span>
+          <span class="ticker-item">AMZN <em>$186.75</em></span>
+          <span class="ticker-item">META <em>$505.30</em></span>
+          <span class="ticker-item">NVDA <em>$135.40</em></span>
+          <span class="ticker-item">GOOG <em>$178.25</em></span>
+          <span class="ticker-item">TSLA <em>$248.50</em></span>
+          <span class="ticker-item">AMZN <em>$186.75</em></span>
+          <span class="ticker-item">META <em>$505.30</em></span>
+          <span class="ticker-item">NVDA <em>$135.40</em></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ DASHBOARD SCREEN ═══════════════════ -->
+  <div id="dashboard-screen" class="screen">
+    <!-- Top Bar -->
+    <header id="topbar" class="topbar">
+      <div class="topbar-left">
+        <div class="logo-small">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+            <path d="M4 30L12 18L20 24L28 10L36 16" stroke="url(#grad2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="grad2" x1="4" y1="30" x2="36" y2="10">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>Stock<strong>Pulse</strong></span>
+        </div>
+      </div>
+      <div class="topbar-center">
+        <div id="connection-status" class="connection-badge connected">
+          <span class="pulse-dot"></span>
+          <span>Live</span>
+        </div>
+        <div id="market-clock" class="market-clock"></div>
+      </div>
+      <div class="topbar-right">
+        <div class="user-info">
+          <div class="user-avatar" id="user-avatar">U</div>
+          <span id="user-email-display" class="user-email">user@email.com</span>
+        </div>
+        <button id="logout-btn" class="btn-ghost" title="Sign Out">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Ticker Bar -->
+    <div id="live-ticker-bar" class="live-ticker-bar">
+      <div id="live-ticker-content" class="live-ticker-content">
+        <span class="ticker-placeholder">Subscribe to stocks to see live prices here</span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <!-- Left: Stock Marketplace -->
+      <section class="marketplace-panel">
+        <div class="panel-header">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            Stock Marketplace
+          </h2>
+          <span class="badge" id="supported-count">5 Available</span>
+        </div>
+        <div id="stock-marketplace" class="stock-marketplace">
+          <!-- Stock cards rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Right: Portfolio / Subscriptions -->
+      <section class="portfolio-panel">
+        <div class="panel-header">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+            My Watchlist
+          </h2>
+          <span class="badge" id="subscription-count">0 Stocks</span>
+        </div>
+
+        <div id="portfolio-empty" class="portfolio-empty">
+          <div class="empty-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <h3>No stocks in watchlist</h3>
+          <p>Subscribe to stocks from the marketplace to start tracking prices in real-time</p>
+        </div>
+
+        <div id="portfolio-grid" class="portfolio-grid">
+          <!-- Subscribed stock cards rendered by JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
